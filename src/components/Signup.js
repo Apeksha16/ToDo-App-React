@@ -46,7 +46,9 @@ if(getResponseFromApi.status ===true && getResponseFromApi.data.status === true)
 };
 
   return (
-    <div className="bg-amber-50 flex flex-col gap-8 rounded-xl p-14 items-center">
+    <div className="bg-amber-100 h-screen items-center flex justify-center">
+
+<div className="bg-amber-50 flex flex-col gap-8 rounded-xl p-14 items-center">
       <h1 className="text-orange-950 text-2xl font-semibold">Taskflow </h1>
       <p>Your personal productivity companion</p>
       <input
@@ -89,7 +91,9 @@ if(getResponseFromApi.status ===true && getResponseFromApi.data.status === true)
         <Link to="/"> Already have an account?</Link>
       </p>
     </div>
+    </div>
   );
+
 };
 
 export default Signup;

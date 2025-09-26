@@ -7,9 +7,8 @@ import Dashboard from "./components/Dashboard";
 
 const AppLayout = () => {
   return (
-    <div className="bg-amber-100 h-screen items-center flex justify-center">
       <Outlet />
-    </div>
+    
   );
 };
 

@@ -38,6 +38,8 @@ const checkValidations = async () => {
 
 
     return(
+          <div className="bg-amber-100 h-screen items-center flex justify-center">
+
  <div className="bg-amber-50 flex flex-col gap-8 rounded-xl p-14 items-center">
       <h1 className="text-orange-950 text-2xl font-semibold">Taskflow </h1>
       <p>Your personal productivity companion</p>
@@ -70,6 +72,7 @@ const checkValidations = async () => {
         <p className="text-orange-950">
         <Link to="/"> Back to Sign In</Link>
       </p>
+      </div>
       </div>
     );
 };
