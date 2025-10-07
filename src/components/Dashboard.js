@@ -1,149 +1,187 @@
-import { FiLogOut } from "react-icons/fi";
-import { Link } from "react-router-dom";
-import { FaStar } from "react-icons/fa";
+import React, { useState } from "react";
+import { LogOut } from "lucide-react";
 
 const Dashboard = () => {
+  // local UI state for the two tasks
+  const [tasks, setTasks] = useState([
+    { id: 1, title: "Review project proposal", priority: "High", due: "Due today", done: false },
+    { id: 2, title: "Team meeting prep", priority: "Normal", due: "Due today", done: true },
+  ]);
+
+  const toggleDone = (id) => {
+    setTasks((prev) => prev.map(t => (t.id === id ? { ...t, done: !t.done } : t)));
+  };
+
   return (
-    <div className="bg-gray-100 min-h-screen">
-      {/* Main container with left/right space */}
-      <div className="max-w-4xl mx-auto">
-        {/* Navbar */}
-        <div className="bg-white flex items-center justify-between px-6 py-4 shadow-md rounded-2xl mt-4">
-          {/* Left Section */}
-          <div className="flex items-center space-x-3">
-            <div className="bg-purple-700 p-2 rounded-xl flex items-center justify-center">
-              <FaStar size={20} className="text-white" />
+    <div className="min-h-screen bg-[#eef5ff] py-10">
+      <div className="max-w-xl mx-auto px-6 space-y-8">
+        {/* Top Gradient Card */}
+        <div className="relative">
+          <div className="bg-gradient-to-br from-[#6a5ae0] to-[#8a6cff] rounded-2xl p-6 text-white shadow-xl">
+            <div className="flex justify-between items-start">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">🔥</span>
+                  <div>
+                    <div className="text-2xl font-extrabold">7</div>
+                    <div className="text-sm text-indigo-100">Day streak</div>
+                  </div>
+                </div>
+              </div>
+              <div className="w-20 h-20 flex items-center justify-center">
+                {/* static circular percentage */}
+                <svg width="80" height="80" viewBox="0 0 80 80" className="block">
+                  <circle cx="40" cy="40" r="34" stroke="#dfe7fb" strokeWidth="8" fill="none" />
+                  <circle
+                    cx="40"
+                    cy="40"
+                    r="34"
+                    stroke="#ffffff"
+                    strokeWidth="8"
+                    strokeLinecap="round"
+                    fill="none"
+                    strokeDasharray="213.6"
+                    strokeDashoffset="106.8"
+                    transform="rotate(-90 40 40)"
+                    style={{ opacity: 0.95 }}
+                  />
+                  <text x="50%" y="50%" dy="0.35em" textAnchor="middle" fontWeight="700" fill="white" fontSize="14">
+                    50%
+                  </text>
+                </svg>
+              </div>
             </div>
-            <div>
-              <h1 className="text-lg font-bold text-purple-700">TaskFlow</h1>
-              <p className="text-gray-500 text-sm">Good afternoon, Apeksha!</p>
+
+            <div className="mt-6 text-center">
+              <div className="text-white font-semibold">3 of 5 tasks completed today</div>
+              <div className="text-indigo-200 text-sm mt-1">You're doing great! Keep it up 💪</div>
             </div>
           </div>
-          {/* Right Section (Logout Button) */}
-          <button className="hover:bg-gray-100 p-2 rounded-full">
-            <Link to="/login">
-              <FiLogOut size={22} className="text-gray-600" />
-            </Link>
-          </button>
+
+          {/* subtle glow under card */}
+          <div className="absolute inset-x-6 -bottom-3 h-6 rounded-2xl blur-xl opacity-25 bg-gradient-to-br from-[#6a5ae0] to-[#8a6cff]" />
         </div>
-        {/* Content Section */}
-        <div className="p-6 bg-purple-700 text-white m-6 rounded-2xl">
-          <p className="text-lg font-medium">🔥 7 </p>
-          <p className="m-2">Day Streak</p>
-          <p className="flex items-center justify-center m-2">
-            3 of 5 tasks completed today
-          </p>
-          <p className="flex items-center justify-center ">
-            You're doing great! Keep it up 💪🏻
-          </p>
-        </div>
-        {/* Stats */}
-        <div className="flex items-center justify-center">
-          <div className="bg-white p-12 m-4 rounded-xl">
-            <h1 className=" flex items-center justify-center font-extrabold">2</h1>
-            <p className=" flex items-center justify-center m-2">Total</p>
+
+        {/* Small Stat Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="bg-white rounded-xl p-4 shadow-md text-center">
+            <div className="text-2xl font-extrabold text-slate-800">2</div>
+            <div className="text-sm text-gray-500 mt-1">Total</div>
           </div>
-          <div className="bg-white p-12 m-4 rounded-xl">
-            <h1 className=" flex items-center justify-center text-green-600 font-extrabold">1</h1>
-            <p className=" flex items-center justify-center m-2">Done</p>
+
+          <div className="bg-white rounded-xl p-4 shadow-md text-center">
+            <div className="text-2xl font-extrabold text-green-600">1</div>
+            <div className="text-sm text-gray-500 mt-1">Done</div>
           </div>
-          <div className="bg-white p-12 m-4 rounded-xl">
-            <h1 className=" flex items-center justify-center text-red-600 font-extrabold">1</h1>
-            <p className=" flex items-center justify-center m-2">Left</p>
-          </div>
-        </div>
-        {/* Today's Focus */}
-        <div className="bg-white p-6 rounded-2xl shadow-md mt-6">
-          <div className="flex justify-between items-center mb-4">
-            <h1 className="font-semibold">🎯 Today's Focus</h1>
-            <button className="text-purple-600 text-sm font-medium">View All</button>
-          </div>
-          <div className="p-4 rounded-xl mb-3 bg-green-50">
-            <label className="flex items-center space-x-3">
-              <input type="checkbox" checked readOnly className="w-4 h-4" />
-              <span className="line-through text-gray-500">Review project proposal</span>
-            </label>
-            <div className="flex justify-between mt-2 items-center">
-              <span className="px-2 py-0.5 text-xs rounded-md bg-red-500 text-white">High</span>
-              <p className="text-sm text-gray-600">Due today</p>
-            </div>
-          </div>
-          <div className="p-4 rounded-xl mb-3 bg-red-50">
-            <label className="flex items-center space-x-3">
-              <input type="checkbox" className="w-4 h-4" />
-              <span className="font-medium">Team meeting prep</span>
-            </label>
-            <div className="flex justify-between mt-2 items-center">
-              <span className="px-2 py-0.5 text-xs rounded-md bg-gray-200 text-gray-700">Low</span>
-              <p className="text-sm text-gray-600"></p>
-            </div>
-          </div>
-          <div className="p-4 rounded-xl mb-3 bg-red-50">
-            <label className="flex items-center space-x-3">
-              <input type="checkbox" className="w-4 h-4" />
-              <span className="font-medium">Write daily journal</span>
-            </label>
-            <div className="flex justify-between mt-2 items-center">
-              <span className="px-2 py-0.5 text-xs rounded-md bg-red-500 text-white">High</span>
-              <p className="text-sm text-gray-600">Due tomorrow</p>
-            </div>
+
+          <div className="bg-white rounded-xl p-4 shadow-md text-center">
+            <div className="text-2xl font-extrabold text-orange-500">1</div>
+            <div className="text-sm text-gray-500 mt-1">Left</div>
           </div>
         </div>
-  {/* This Week */}
-  <div className="bg-white p-6 rounded-2xl shadow-md mt-6 mb-24">
-          <h1 className="font-semibold mb-4">📊 This Week</h1>
+
+        {/* Today's Focus (interactive checkboxes) */}
+        <div className="bg-white rounded-xl p-4 shadow-md">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <span>🎯</span>
+              <h3 className="font-semibold text-slate-800">Today's Focus</h3>
+            </div>
+            <a className="text-sm text-[#7b44ff] cursor-pointer">View All</a>
+          </div>
+
+          <div className="space-y-3">
+            {tasks.map((task) => (
+              <div
+                key={task.id}
+                className={`rounded-lg p-3 border ${
+                  task.done ? "bg-[#f0fff4] border-[#e6f9ec]" : "bg-[#fff5f6] border-[#ffe8ea]"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  {/* checkbox */}
+                  <button
+                    onClick={() => toggleDone(task.id)}
+                    aria-pressed={task.done}
+                    className={`w-6 h-6 rounded-sm flex items-center justify-center border ${
+                      task.done ? "bg-green-500 border-green-500 text-white" : "bg-white border-gray-300"
+                    } focus:outline-none`}
+                    title={task.done ? "Mark as not done" : "Mark as done"}
+                  >
+                    {task.done ? "✓" : ""}
+                  </button>
+
+                  <div className="flex-1">
+                    <div className={`font-medium text-slate-800 ${task.done ? "line-through opacity-60" : ""}`}>
+                      {task.title}
+                    </div>
+
+                    <div className="mt-2 flex items-center gap-3 text-xs">
+                      {!task.done && (
+                        <>
+                          <span className="inline-block bg-[#ffd6d9] text-[#ff5b6e] rounded-full px-2 py-0.5">
+                            {task.priority}
+                          </span>
+                          <span className="text-gray-400">{task.due}</span>
+                        </>
+                      )}
+
+                      {task.done && (
+                        <span className="inline-block bg-[#e6fff0] text-green-600 rounded-full px-2 py-0.5">
+                          ✓ Done
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* This Week Card (static) */}
+        <div className="bg-white rounded-xl p-4 shadow-md">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <span>📊</span>
+              <h3 className="font-semibold text-slate-800">This Week</h3>
+            </div>
+          </div>
+
           <div className="space-y-4">
-            {/* Monday */}
+            {/* Mon */}
             <div>
-              <div className="flex justify-between">
-                <p className="text-sm text-gray-500">Mon</p>
-                <p className="text-sm">5/5</p>
+              <div className="flex justify-between items-center mb-1">
+                <span className="text-sm text-gray-600">Mon</span>
+                <span className="text-sm font-medium text-green-600">5/5</span>
               </div>
-              <div className="w-full bg-gray-200 h-2 rounded-full mt-1">
-                <div className="h-2 rounded-full bg-gradient-to-r from-purple-500 to-blue-400" style={{ width: "100%" }} />
+              <div className="w-full h-3 rounded-full bg-gray-200 overflow-hidden">
+                <div style={{ width: "100%" }} className="h-full rounded-full bg-gradient-to-r from-[#7b44ff] to-[#4aa3ff]" />
               </div>
             </div>
-            {/* Tuesday */}
+
+            {/* Tue */}
             <div>
-              <div className="flex justify-between">
-                <p className="text-sm text-gray-500">Tue</p>
-                <p className="text-sm">4/5</p>
+              <div className="flex justify-between items-center mb-1">
+                <span className="text-sm text-gray-600">Tue</span>
+                <span className="text-sm font-medium text-slate-600">4/5</span>
               </div>
-              <div className="w-full bg-gray-200 h-2 rounded-full mt-1">
-                <div className="h-2 rounded-full bg-gradient-to-r from-purple-500 to-blue-400" style={{ width: "80%" }} />
+              <div className="w-full h-3 rounded-full bg-gray-200 overflow-hidden">
+                <div style={{ width: "80%" }} className="h-full rounded-full bg-gradient-to-r from-[#7b44ff] to-[#4aa3ff]" />
               </div>
             </div>
-            {/* Wednesday */}
+
+            {/* Wed */}
             <div>
-              <div className="flex justify-between">
-                <p className="text-sm text-gray-500">Wed</p>
-                <p className="text-sm">3/5</p>
+              <div className="flex justify-between items-center mb-1">
+                <span className="text-sm text-gray-600">Wed</span>
+                <span className="text-sm font-medium text-slate-600">3/5</span>
               </div>
-              <div className="w-full bg-gray-200 h-2 rounded-full mt-1">
-                <div className="h-2 rounded-full bg-gradient-to-r from-purple-500 to-blue-400" style={{ width: "60%" }} />
+              <div className="w-full h-3 rounded-full bg-gray-200 overflow-hidden">
+                <div style={{ width: "60%" }} className="h-full rounded-full bg-gradient-to-r from-[#7b44ff] to-[#4aa3ff]" />
               </div>
             </div>
           </div>
-        </div>
-        {/* Bottom Navigation */}
-        <div className="fixed bottom-0 left-0 right-0 bg-white shadow-lg flex justify-around items-center py-3 rounded-t-2xl max-w-4xl mx-auto">
-          <button className="flex flex-col items-center text-purple-600" aria-label="home">
-            <span className="text-lg">🏠</span>
-            <span className="text-xs">Home</span>
-          </button>
-          <button className="flex flex-col items-center text-gray-600" aria-label="tasks">
-            <span className="text-lg">🗂️</span>
-            <span className="text-xs">Tasks</span>
-          </button>
-          <button className="bg-purple-600 p-4 rounded-full text-white -mt-8 shadow-lg" aria-label="create-task">+</button>
-          <button className="flex flex-col items-center text-gray-600" aria-label="history">
-            <span className="text-lg">⏱️</span>
-            <span className="text-xs">History</span>
-          </button>
-          <button className="flex flex-col items-center text-gray-600" aria-label="profile">
-            <span className="text-lg">👤</span>
-            <span className="text-xs">Profile</span>
-          </button>
         </div>
       </div>
     </div>

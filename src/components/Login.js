@@ -1,14 +1,17 @@
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { callApi } from "../utils/api";
+import { LoginContext } from "../utils/context";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
   const [error, setError] = useState("");
+  const {isLoggedIn, setLogin} = useContext(LoginContext);
 
   const checkValidations = () => {
+
     if (!email.endsWith("@email.com")) {
       setError("Enter a valid Email address.");
     } else if (password.length < 4) {
@@ -17,6 +20,7 @@ const Login = () => {
       setError("");
       // navigate("/dashboard");
       handleLogin();
+
     }
   };
 
@@ -27,6 +31,8 @@ const Login = () => {
     console.log(getResponseFromApi);
     if(getResponseFromApi.status ===true && getResponseFromApi.data.status === true){
      navigate("/dashboard");
+      setLogin(true);
+      sessionStorage.setItem("isLogin","y");
     }
     else if(getResponseFromApi.status === false){
        setError("Something went wrong, Please try again!");
@@ -34,7 +40,6 @@ const Login = () => {
     else {
       setError(getResponseFromApi.data.message);
     }
-
   };  
 
 

@@ -4,13 +4,33 @@ import { createBrowserRouter, RouterProvider, Outlet } from "react-router";
 import Signup from "./components/Signup";
 import ForgotPassword from "./components/ForgotPassword";
 import Dashboard from "./components/Dashboard";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import { useEffect, useState } from "react";
+import { LoginContext } from "./utils/context";
 
 const AppLayout = () => {
+const [isLoggedIn, setIsLoggedIn]= useState(false);
+const setLogin = (value = false) => setIsLoggedIn(value);
+
+useEffect(()=>{
+  let checkLogin = sessionStorage.getItem("isLogin");
+  if (checkLogin == "y")
+  {
+    setLogin(true);
+  }
+},[isLoggedIn])
+
   return (
-      <Outlet />
-    
+    <LoginContext.Provider value={{isLoggedIn, setLogin}}>
+      {isLoggedIn && <Header/>}
+      <Outlet/>
+      {isLoggedIn && <Footer/>}
+    </LoginContext.Provider>
   );
 };
+
+
 
 const appRouter = createBrowserRouter([
   {
